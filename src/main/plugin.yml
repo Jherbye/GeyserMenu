@@ -1,0 +1,5 @@
+name: GeyserMenuLoader
+version: 1.0
+main: me.loader.GeyserMenuLoader
+api-version: "1.21"
+softdepend: [Geyser-Spigot]
