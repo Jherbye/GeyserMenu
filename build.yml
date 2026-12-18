@@ -1,0 +1,25 @@
+name: Build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Download GeyserMenu from Modrinth
+        run: |
+          URL=$(curl -s -H "User-Agent: GeyserMenuLoader" "https://api.modrinth.com/v2/project/geyser-menu/version" | jq -r '[.[] | select(.files | length > 0)][0].files[0].url')
+          echo "Downloading $URL"
+          curl -L -H "User-Agent: GeyserMenuLoader" -o src/main/resources/GeyserMenu.jar "$URL"
+          ls -l src/main/resources/GeyserMenu.jar
+      - name: Build
+        run: mvn -B package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GeyserMenuLoader
+          path: target/GeyserMenuLoader.jar
